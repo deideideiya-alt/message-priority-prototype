@@ -353,6 +353,11 @@
   }
   tbody tr:last-child td { border-bottom: 0; }
   tbody tr:hover td { background: #f8faff; }
+  tbody tr.selected td { background: #f4f8ff; }
+  tbody tr.selected:hover td { background: #eaf2ff; }
+  thead th.check-col, tbody td.check-col { width: 46px; padding: 0 10px; text-align: center; }
+  .row-check { width: 15px; height: 15px; margin: 0; accent-color: var(--blue); cursor: pointer; vertical-align: middle; }
+  .row-check:disabled { cursor: not-allowed; opacity: .45; }
   .cell-muted { color: #98a2b3; }
   .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22b574; margin-right: 6px; vertical-align: 1px; }
 
@@ -439,10 +444,49 @@
   }
   .page-btn.active { border-color: var(--blue); color: var(--blue); background: #f7faff; }
 
+  .batch-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #e6e9f0;
+    border-radius: 9px;
+    box-shadow: 0 14px 36px rgba(16, 24, 40, .18);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .batch-bar.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
+  .batch-count { font-size: 13px; color: #4e5969; }
+  .batch-count b { color: var(--blue); font-size: 14px; }
+  .batch-divider { width: 1px; height: 20px; background: #e8ebf1; }
+  .batch-label { font-size: 12px; color: #4e5969; }
+  .batch-input {
+    width: 140px;
+    height: 32px;
+    border: 1px solid #dfe3eb;
+    border-radius: 6px;
+    padding: 0 9px;
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+  }
+  .batch-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(47, 107, 255, .12); }
+  .batch-input.invalid { border-color: #f04438; box-shadow: 0 0 0 2px rgba(240, 68, 56, .1); }
+  .batch-error { font-size: 11px; color: #d92d20; min-width: 60px; }
+
   .toast {
     position: fixed;
     left: 50%;
-    bottom: 28px;
+    bottom: 92px;
     transform: translate(-50%, 12px);
     background: #1f2329;
     color: #fff;
@@ -483,6 +527,8 @@
     .toolbar-right { justify-content: flex-end; flex-wrap: wrap; }
     .priority-popover { right: 0; }
     .priority-popover::before { left: auto; right: 24px; }
+    .batch-bar { max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .batch-input { width: 120px; }
   }
   /* ---------- New message editor pages ---------- */
   .editor-page {
@@ -773,7 +819,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
               </button>
             </div>
-            <p class="pri-note">优先级为<strong>必填</strong>正整数，取值范围 1 ~ 999999999。可在列表「消息名称」右侧直接点击优先级修改单条消息。</p>
+            <p class="pri-note">优先级为<strong>必填</strong>正整数，取值范围 1 ~ 999999999。可在列表「消息名称」右侧直接点击优先级修改单条消息；勾选消息后按<span id="priScopeText">当前筛选结果</span>批量设置。</p>
             <div class="pri-stats">
               <div class="pri-stat"><div class="pri-stat-value" id="statTotal">0</div><div class="pri-stat-label">当前条数</div></div>
               <div class="pri-stat"><div class="pri-stat-value" id="statMin">—</div><div class="pri-stat-label">最小值</div></div>
@@ -784,7 +830,7 @@
               <input class="pri-input" id="batchPriority" placeholder="请输入正整数" inputmode="numeric" maxlength="9" />
               <div class="pri-hint">仅支持正整数，最大 999999999</div>
               <div class="pri-error" id="batchError" aria-live="polite"></div>
-              <button class="btn btn-primary pri-apply" id="applyPriority">应用到当前筛选结果（<span id="batchCount">0</span> 条）</button>
+              <button class="btn btn-primary pri-apply" id="applyPriority">应用到<span id="batchScopeLabel">当前筛选结果</span>（<span id="batchCount">0</span> 条）</button>
             </div>
           </div>
         </div>
@@ -1041,6 +1087,16 @@
     </div>
   </div>
 </div>
+<div class="batch-bar" id="batchBar" role="region" aria-label="批量优先级设置">
+  <span class="batch-count">已选择 <b id="selectedCount">0</b> 条消息</span>
+  <span class="batch-divider" aria-hidden="true"></span>
+  <label class="batch-label" for="batchBarPriority">优先级</label>
+  <input class="batch-input" id="batchBarPriority" placeholder="1 ~ 999999999" inputmode="numeric" maxlength="9" aria-label="批量设置优先级" />
+  <button class="btn btn-primary" id="applyBatchSelected">应用</button>
+  <button class="link-btn" id="clearSelection">取消选择</button>
+  <span class="batch-error" id="batchBarError" aria-live="polite"></span>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1110,6 +1166,7 @@
   ];
 
   var viewRows = allRows.slice();
+  var selectedIds = Object.create(null);
   var sortDir = "";
   var currentPage = 1;
   var pageSize = 10;
@@ -1142,8 +1199,24 @@
     });
   }
 
+  function currentPageRows() {
+    var rows = sortedRows();
+    var start = (currentPage - 1) * pageSize;
+    return rows.slice(start, start + pageSize);
+  }
+
+  function selectedIdList() {
+    return Object.keys(selectedIds).filter(function (id) {
+      return allRows.some(function (r) { return r.id === id; });
+    });
+  }
+
+  function clearSelection() {
+    selectedIds = Object.create(null);
+  }
+
   function renderHead() {
-    var html = "";
+    var html = '<th class="check-col"><input type="checkbox" class="row-check" id="allRowsCheck" aria-label="全选当前页消息" /></th>';
     visibleColumns().forEach(function (col) {
       if (col.key === "id") {
         html += '<th class="sortable"><button type="button" data-sort="id">' + col.label +
@@ -1173,10 +1246,12 @@
     var cols = visibleColumns();
 
     if (!pageRows.length) {
-      $("bodyRows").innerHTML = '<tr><td colspan="' + cols.length + '"><div class="empty-state">暂无符合条件的消息</div></td></tr>';
+      $("bodyRows").innerHTML = '<tr><td colspan="' + (cols.length + 1) + '"><div class="empty-state">暂无符合条件的消息</div></td></tr>';
     } else {
       $("bodyRows").innerHTML = pageRows.map(function (row) {
-        return "<tr>" + cols.map(function (col) {
+        var checked = !!selectedIds[row.id];
+        var checkCell = '<td class="check-col"><input type="checkbox" class="row-check" data-row-check="' + row.id + '"' + (checked ? " checked" : "") + ' aria-label="选择消息 ' + row.id + '" /></td>';
+        return '<tr' + (checked ? ' class="selected"' : "") + ">" + checkCell + cols.map(function (col) {
           var value = row[col.key];
           if (col.key === "priority") {
             return '<td><button type="button" class="tag-wrap" data-priority-id="' + row.id + '" aria-haspopup="dialog" aria-label="修改消息 ' + row.id + ' 的优先级" style="border:0;background:transparent;padding:0">' + tagHtml(value, true) + "</button></td>";
@@ -1202,7 +1277,7 @@
       }).join("");
     }
     renderPager(rows.length);
-    renderCounts();
+    updateSelectionUI();
   }
 
   function renderPager(total) {
@@ -1238,11 +1313,36 @@
   }
 
   function renderStats() {
-    var values = viewRows.map(function (r) { return Number(r.priority); });
-    $("statTotal").textContent = viewRows.length;
+    var ids = selectedIdList();
+    var scopeRows = ids.length
+      ? allRows.filter(function (r) { return selectedIds[r.id]; })
+      : viewRows;
+    var values = scopeRows.map(function (r) { return Number(r.priority); });
+    var scopeLabel = ids.length ? "已勾选消息" : "当前筛选结果";
+    $("statTotal").textContent = scopeRows.length;
     $("statMin").textContent = values.length ? String(Math.min.apply(null, values)) : "—";
     $("statMax").textContent = values.length ? String(Math.max.apply(null, values)) : "—";
-    $("batchCount").textContent = viewRows.length;
+    $("batchCount").textContent = scopeRows.length;
+    $("batchScopeLabel").textContent = scopeLabel;
+    $("priScopeText").textContent = scopeLabel;
+  }
+
+  function updateSelectionUI() {
+    Object.keys(selectedIds).forEach(function (id) {
+      if (!allRows.some(function (r) { return r.id === id; })) delete selectedIds[id];
+    });
+    var ids = selectedIdList();
+    var pageRows = currentPageRows();
+    var checkedOnPage = pageRows.filter(function (r) { return selectedIds[r.id]; }).length;
+    var allBox = $("allRowsCheck");
+    if (allBox) {
+      allBox.checked = pageRows.length > 0 && checkedOnPage === pageRows.length;
+      allBox.indeterminate = checkedOnPage > 0 && checkedOnPage < pageRows.length;
+      allBox.disabled = pageRows.length === 0;
+    }
+    $("selectedCount").textContent = ids.length;
+    $("batchBar").classList.toggle("open", ids.length > 0);
+    renderStats();
   }
 
   function renderCounts() { renderStats(); }
@@ -1321,6 +1421,7 @@
       return true;
     });
     currentPage = 1;
+    clearSelection();
     renderAll();
     toast("查询完成，共 " + viewRows.length + " 条结果");
   }
@@ -1396,19 +1497,86 @@
     }
     $("batchError").textContent = "";
     $("batchPriority").classList.remove("invalid");
-    if (!viewRows.length) { toast("当前筛选结果为空，无法批量设置"); return; }
-    var ids = viewRows.map(function (r) { return r.id; });
+    var selected = selectedIdList();
+    var ids = selected.length ? selected : viewRows.map(function (r) { return r.id; });
+    if (!ids.length) { toast("没有可批量设置的消息"); return; }
+    var scopeLabel = selected.length ? "已勾选消息" : "当前筛选结果";
     allRows.forEach(function (r) {
-      if (ids.indexOf(r.id) !== -1) r.priority = parsed.value;
+      if (ids.indexOf(r.id) !== -1) {
+        r.priority = parsed.value;
+        r.updatedAt = "2026-11-26 17:40";
+      }
     });
     $("batchPriority").value = String(parsed.value);
+    if (selected.length) clearSelection();
     renderAll();
-    toast("已将 " + ids.length + " 条消息优先级批量设置为 " + parsed.value);
+    toast("已将 " + scopeLabel + " 的 " + ids.length + " 条消息优先级批量设置为 " + parsed.value);
   });
 
   $("batchPriority").addEventListener("input", function () {
     $("batchError").textContent = "";
     $("batchPriority").classList.remove("invalid");
+  });
+
+  function applyBatchSelected() {
+    var parsed = parsePriority($("batchBarPriority").value);
+    if (!parsed.ok) {
+      $("batchBarError").textContent = parsed.message;
+      $("batchBarPriority").classList.add("invalid");
+      $("batchBarPriority").focus();
+      toast("批量设置失败：" + parsed.message);
+      return;
+    }
+    $("batchBarError").textContent = "";
+    $("batchBarPriority").classList.remove("invalid");
+    var ids = selectedIdList();
+    if (!ids.length) { toast("请先勾选需要设置的消息"); return; }
+    allRows.forEach(function (r) {
+      if (selectedIds[r.id]) {
+        r.priority = parsed.value;
+        r.updatedAt = "2026-11-26 17:40";
+      }
+    });
+    clearSelection();
+    $("batchBarPriority").value = "";
+    renderAll();
+    toast("已将 " + ids.length + " 条已勾选消息优先级批量设置为 " + parsed.value);
+  }
+
+  $("applyBatchSelected").addEventListener("click", applyBatchSelected);
+  $("batchBarPriority").addEventListener("input", function () {
+    $("batchBarError").textContent = "";
+    $("batchBarPriority").classList.remove("invalid");
+  });
+  $("batchBarPriority").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); applyBatchSelected(); }
+  });
+  $("clearSelection").addEventListener("click", function () {
+    clearSelection();
+    renderAll();
+    toast("已取消全部勾选");
+  });
+
+  $("headRow").addEventListener("change", function (e) {
+    if (!e.target.matches("#allRowsCheck")) return;
+    var checked = e.target.checked;
+    currentPageRows().forEach(function (r) {
+      if (checked) selectedIds[r.id] = true;
+      else delete selectedIds[r.id];
+    });
+    renderAll();
+    toast(checked ? "已勾选当前页全部消息" : "已取消当前页勾选");
+  });
+
+  $("bodyRows").addEventListener("change", function (e) {
+    var input = e.target.closest("input[data-row-check]");
+    if (!input) return;
+    var id = input.getAttribute("data-row-check");
+    if (input.checked) selectedIds[id] = true;
+    else delete selectedIds[id];
+    var tr = input.closest("tr");
+    if (tr) tr.classList.toggle("selected", input.checked);
+    updateSelectionUI();
   });
 
   $("headRow").addEventListener("click", function (e) {
@@ -1473,6 +1641,7 @@
     $("fSource").value = "运营平台";
     viewRows = allRows.slice();
     currentPage = 1;
+    clearSelection();
     renderAll();
     toast("筛选条件已重置");
   });
