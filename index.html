@@ -484,6 +484,141 @@
     .priority-popover { right: 0; }
     .priority-popover::before { left: auto; right: 24px; }
   }
+  /* ---------- New message editor pages ---------- */
+  .editor-page {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .editor-page[hidden] { display: none !important; }
+  [hidden] { display: none !important; }
+
+  .editor-topbar {
+    height: 44px;
+    flex: 0 0 44px;
+    background: #07182b;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+  }
+  .editor-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+  .editor-logo { background: #e60012; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 7px; border-radius: 2px; line-height: 1; }
+  .editor-user { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .editor-avatar { width: 26px; height: 26px; border-radius: 50%; background: #ffd8b1; color: #8a4b18; display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+
+  .editor-body { flex: 1; display: flex; min-height: 0; }
+  .editor-sidebar { width: 160px; flex: 0 0 160px; background: #f6f9fd; border-right: 1px solid #e3e9f2; padding: 12px 10px; }
+  .editor-menu {
+    width: 100%; height: 34px; display: flex; align-items: center; gap: 8px;
+    padding: 0 10px; border: 0; border-radius: 6px; background: transparent;
+    color: #4e5969; font-size: 12px; text-align: left;
+  }
+  .editor-menu.active { background: #dfe9ff; color: var(--blue); font-weight: 600; }
+  .editor-submenu { padding-left: 30px; height: 32px; font-size: 12px; }
+
+  .editor-main { flex: 1; min-width: 0; overflow: auto; padding: 22px 28px 40px; background: #fff; }
+  .editor-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .editor-heading h2 { margin: 0; color: var(--blue); font-size: 18px; font-weight: 600; }
+  .editor-actions { display: flex; gap: 10px; }
+  .ed-btn {
+    height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid #dfe4ec;
+    background: #fff; color: #4e5969; font-size: 12px; display: inline-flex;
+    align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  }
+  .ed-btn:hover { background: #f7f9fc; }
+  .ed-btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .ed-btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+  .ed-btn-sm { height: 28px; padding: 0 10px; font-size: 11px; }
+
+  .ed-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 10px; padding: 18px 20px; box-shadow: 0 3px 14px rgba(16, 24, 40, .05); }
+  .ed-card-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .ed-card-title .hint { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .ed-card-icon { width: 22px; height: 22px; border-radius: 6px; background: #eef3ff; color: var(--blue); display: grid; place-items: center; }
+  .ed-card-subtitle { font-size: 11px; color: var(--muted); margin: 6px 0 16px 30px; }
+  .ed-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px 20px; align-items: start; margin-top: 14px; }
+  .ed-field label { display: block; font-size: 11px; color: #6b7280; margin-bottom: 6px; }
+  .ed-field label .req { color: #f04438; margin-right: 3px; }
+  .ed-input, .ed-select, .ed-textarea {
+    width: 100%; border: 1px solid #e1e6ef; border-radius: 8px; background: #f8fafc;
+    color: #1f2329; font-size: 12px; padding: 0 11px; outline: none;
+  }
+  .ed-input, .ed-select { height: 34px; }
+  .ed-select { appearance: none; padding-right: 26px; }
+  .ed-textarea { height: 62px; padding: 8px 11px; resize: vertical; line-height: 1.5; }
+  .ed-input:focus, .ed-select:focus, .ed-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(47, 107, 255, .12); }
+  .ed-input.invalid, .adv-input.invalid { border-color: #f04438; box-shadow: 0 0 0 2px rgba(240, 68, 56, .1); }
+  .ed-inline { display: flex; align-items: center; gap: 6px; }
+  .ed-inline .ed-input { flex: 1; }
+  .ed-btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .ed-chip {
+    display: inline-flex; align-items: center; border: 1px solid #dbe7ff; background: #f5f9ff;
+    color: #4e6ef2; border-radius: 999px; padding: 3px 9px; font-size: 10px; margin: 0 6px 8px 0;
+  }
+  .media-frame {
+    position: relative; height: 208px; margin-top: 14px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(135deg, #061731 0%, #0a3a76 48%, #1b72c8 100%);
+    border: 1px solid #dce6f5;
+  }
+  .media-frame svg { width: 100%; height: 100%; display: block; }
+  .upload-hint {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    background: rgba(3, 16, 35, .62); color: #fff; padding: 5px 10px; border-radius: 5px;
+    font-size: 11px; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 14px; margin-top: 14px; }
+  .mini-card { background: #fff; border: 1px solid #e5eaf2; border-radius: 10px; padding: 14px; }
+  .mini-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #6b7280; margin-bottom: 10px; }
+  .lang-tag { background: #eef4ff; color: #3867d6; border-radius: 999px; padding: 2px 7px; font-size: 10px; }
+  .expand-btn {
+    width: 100%; height: 42px; margin-top: 16px; border: 1px solid var(--blue); color: var(--blue);
+    background: #fff; border-radius: 8px; font-size: 12px; display: flex; align-items: center;
+    justify-content: center; gap: 8px;
+  }
+  .expand-btn:hover { background: #f7faff; }
+  .extra-detail { margin-top: 12px; }
+
+  .adv-layout { display: grid; grid-template-columns: 70px minmax(0, 1fr) 78px; gap: 18px; align-items: start; }
+  .adv-layout-compact { display: grid; grid-template-columns: minmax(0, 1fr) 78px; gap: 18px; align-items: start; }
+  .adv-section-row { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .adv-section-row + .adv-section-row { margin-top: 0; }
+  .adv-section-label { font-size: 11px; color: #4e5969; text-align: right; padding-top: 18px; }
+  .adv-section { border: 1px solid #e8ecf3; border-top: 0; padding: 18px 24px 20px; background: #fff; }
+  .adv-section:first-of-type { border-top: 1px solid #e8ecf3; border-radius: 8px 8px 0 0; }
+  .adv-section:last-of-type { border-radius: 0 0 8px 8px; }
+  .adv-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 11px; color: #4e5969; }
+  .adv-row:last-child { margin-bottom: 0; }
+  .adv-label { flex: 0 0 88px; text-align: right; padding-top: 7px; }
+  .adv-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 4px; }
+  .adv-radio { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+  .adv-radio input { accent-color: var(--blue); margin: 0; }
+  .adv-input {
+    height: 28px; border: 1px solid #dfe4ec; border-radius: 5px; background: #fff;
+    padding: 0 8px; font-size: 11px; color: #1f2329; outline: none;
+  }
+  .adv-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(47, 107, 255, .12); }
+  .adv-input.wide { width: 280px; }
+  .adv-input.mid { width: 190px; }
+  .adv-input.small { width: 92px; }
+  .adv-input.disabled-bg { background: #f2f4f7; color: #98a2b3; }
+  .adv-textarea { width: 280px; height: 54px; padding: 7px 8px; resize: vertical; line-height: 1.5; }
+  .adv-anchor { position: sticky; top: 18px; align-self: start; border-left: 1px solid #e8ecf3; padding-left: 10px; }
+  .adv-anchor button { display: block; width: 100%; border: 0; background: transparent; text-align: left; padding: 6px 2px; font-size: 11px; color: #6b7280; }
+  .adv-anchor button:hover { color: var(--blue); }
+  .adv-footer { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #e8ecf3; padding: 12px 0 0; display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  @media (max-width: 980px) {
+    .editor-sidebar { display: none; }
+    .ed-grid, .mini-grid { grid-template-columns: 1fr; }
+    .adv-layout, .adv-layout-compact, .adv-section-row { grid-template-columns: 1fr; }
+    .adv-section-label, .adv-anchor { display: none; }
+    .adv-label { flex-basis: 74px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
@@ -597,11 +732,11 @@
 
     <div class="toolbar">
       <div class="toolbar-left">
-        <button class="btn btn-primary btn-create" data-demo="新建消息（简易）">
+        <button class="btn btn-primary btn-create" id="simpleCreateBtn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
           新建消息（简易）
         </button>
-        <button class="btn btn-primary btn-create" data-demo="新建消息（高级）">
+        <button class="btn btn-primary btn-create" id="advancedCreateBtn">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
           新建消息（高级）
         </button>
@@ -674,6 +809,225 @@
       <div class="pager" id="pager"></div>
     </section>
   </main>
+</div>
+
+<!-- ============ 新建消息（简易） ============ -->
+<div class="editor-page" id="simpleEditor" hidden>
+  <header class="editor-topbar">
+    <div class="editor-brand"><span class="editor-logo">TCL</span><span>消息推送平台</span></div>
+    <div class="editor-user">
+      <button class="icon-button" style="color:#fff" aria-label="首页" title="首页">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <span class="editor-avatar">郭</span><span>郭擎利</span>
+    </div>
+  </header>
+  <div class="editor-body">
+    <aside class="editor-sidebar">
+      <button class="editor-menu active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>
+        消息管理
+      </button>
+      <button class="editor-menu editor-submenu">消息列表</button>
+      <button class="editor-menu editor-submenu">机型管理</button>
+    </aside>
+    <main class="editor-main">
+      <div class="editor-heading">
+        <h2>编辑消息</h2>
+        <div class="editor-actions">
+          <button class="ed-btn" id="simpleCancel">取消</button>
+          <button class="ed-btn ed-btn-primary" id="simpleSave">保存变更</button>
+        </div>
+      </div>
+
+      <div class="ed-grid">
+        <section class="ed-card">
+          <div class="ed-card-title">
+            <span class="ed-card-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg></span>
+            基础任务信息 <span class="hint">（消息ID：18607）</span>
+          </div>
+          <div class="ed-grid" style="margin-top:16px">
+            <div class="ed-field"><label>任务说明</label><input class="ed-input" value="墨西哥-VOD-Naruto Shippuden-9-5/9/6" /></div>
+            <div class="ed-field"><label>国家</label><input class="ed-input" value="Mexico" /></div>
+            <div class="ed-field"><label>机型</label><input class="ed-input" value="TCL-CA-MT9221-01 等 10 个" /></div>
+            <div class="ed-field">
+              <label>分众标签</label>
+              <div class="ed-inline"><input class="ed-input" value="VIP、新用户" /><button class="ed-btn ed-btn-sm" data-editor-demo="添加分众标签" aria-label="添加分众标签">＋</button></div>
+            </div>
+            <div class="ed-field"><label>时区</label><input class="ed-input" value="America/Mexico_City" /></div>
+            <div class="ed-field"><label>推送时间</label><input class="ed-input" value="2026-04-26 08:00:00 - 2026-04-26 23:59:59" /></div>
+            <div class="ed-field"><label>优先级</label><input class="ed-input" id="simplePriority" value="99" inputmode="numeric" maxlength="9" /></div>
+          </div>
+          <div class="ed-btn-row">
+            <button class="ed-btn ed-btn-primary ed-btn-sm" data-editor-demo="选择推荐资源">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5l16 7-16 7 3-7-3-7z"/></svg>选择推荐资源
+            </button>
+            <button class="ed-btn ed-btn-primary ed-btn-sm" data-editor-demo="根据业务数据选择媒资">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>根据业务数据选择媒资
+            </button>
+          </div>
+        </section>
+
+        <section class="ed-card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:11px;color:#8a94a6">推送图片</span>
+            <button class="ed-btn ed-btn-sm" data-editor-demo="自动生成配置">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>自动生成配置
+            </button>
+          </div>
+          <div class="ed-card-title" style="margin-top:6px">当前媒资素材</div>
+          <div style="margin-top:10px">
+            <span class="ed-chip">角标：LIVE</span><span class="ed-chip">位置：左上</span><span class="ed-chip">语言：西班牙语</span><span class="ed-chip">品牌 logo: 右上</span>
+          </div>
+          <div class="media-frame" role="img" aria-label="当前推送图片素材">
+            <svg viewBox="0 0 560 208" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="sword" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+              <path d="M-20 170 C120 120 220 190 360 120 S520 70 590 20" stroke="url(#sword)" stroke-width="3" fill="none" opacity=".8"/>
+              <path d="M0 190 C130 150 250 210 390 140 S540 110 590 60" stroke="#60a5fa" stroke-width="2" fill="none" opacity=".55"/>
+              <g fill="#0b1b36" opacity=".92">
+                <circle cx="222" cy="68" r="10"/><path d="M215 80l-18 45 12 5 15-36 14 40 12-5-13-49z"/>
+                <circle cx="302" cy="60" r="9"/><path d="M296 71l-16 43 11 5 14-35 13 38 11-4-12-46z"/>
+                <circle cx="380" cy="72" r="10"/><path d="M373 84l-20 42 12 6 16-34 15 37 12-5-14-46z"/>
+              </g>
+              <path d="M190 150l190-70" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+            </svg>
+            <span class="upload-hint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 18l5-5 4 4 3-3 2 2"/></svg>
+              点击上传图片
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <div class="mini-grid">
+        <div class="mini-card">
+          <div class="mini-head"><span>按钮 1</span><span class="lang-tag">西班牙语</span></div>
+          <input class="ed-input" value="Ver Ahora" />
+          <div style="margin-top:8px"><button class="ed-btn ed-btn-sm" data-editor-demo="选择语言并自动生成"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>选择语言并自动生成</button></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-head"><span>按钮 2</span><span class="lang-tag">西班牙语</span></div>
+          <input class="ed-input" value="Cancelar" />
+          <div style="margin-top:8px"><button class="ed-btn ed-btn-sm" data-editor-demo="选择语言并自动生成"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>选择语言并自动生成</button></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-head">
+            <span>图片描述</span>
+            <span><span class="lang-tag">西班牙语</span><button class="ed-btn ed-btn-sm" data-editor-demo="自动翻译生成" style="margin-left:4px">自动翻译生成</button></span>
+          </div>
+          <textarea class="ed-textarea">¡Disfruta de TODOS los 500 episodios DOBLADOS de Naruto Shippuden GRATIS en TCL Channel! Empieza a ver ahora.</textarea>
+        </div>
+      </div>
+
+      <section class="ed-card" style="margin-top:14px">
+        <div class="ed-card-title">
+          <span class="ed-card-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          跳转与应用配置
+        </div>
+        <p class="ed-card-subtitle">按业务意义分组，减少原始表单信息噪声。</p>
+        <div class="ed-grid">
+          <div class="ed-field"><label>打开方式</label><input class="ed-input" value="应用打开" /></div>
+          <div class="ed-field"><label>应用包名</label><input class="ed-input" value="com.tcl.waterfall.overseas" /></div>
+          <div class="ed-field"><label>主 Activity</label><input class="ed-input" value="com.tcl.waterfall.overseas" /></div>
+          <div class="ed-field"><label>启动方式</label><input class="ed-input" value="deeplink" /></div>
+          <div class="ed-field"><label>deeplink</label><input class="ed-input" value="tcl://c" /></div>
+        </div>
+      </section>
+
+      <button class="expand-btn" id="expandDetailBtn" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>展开详情
+      </button>
+      <div class="extra-detail" id="extraDetail" hidden>
+        <section class="ed-card" style="margin-top:12px">
+          <div class="ed-card-title">扩展信息</div>
+          <div class="ed-grid" style="margin-top:14px">
+            <div class="ed-field"><label>创建人</label><input class="ed-input" value="郭擎利" /></div>
+            <div class="ed-field"><label>最近更新</label><input class="ed-input" value="2026-11-26 16:38" /></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ 新建消息（高级） ============ -->
+<div class="editor-page" id="advancedEditor" hidden>
+  <header class="editor-topbar">
+    <div class="editor-brand"><span class="editor-logo">TCL</span><span>消息推送平台</span></div>
+    <div class="editor-user">
+      <button class="icon-button" style="color:#fff" aria-label="首页" title="首页">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <span class="editor-avatar">郭</span><span>郭擎利</span>
+    </div>
+  </header>
+  <div class="editor-body">
+    <aside class="editor-sidebar">
+      <button class="editor-menu active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>
+        消息管理
+      </button>
+      <button class="editor-menu editor-submenu">消息列表</button>
+      <button class="editor-menu editor-submenu">机型管理</button>
+    </aside>
+    <main class="editor-main">
+      <div class="adv-layout-compact">
+        <div>
+          <div class="adv-section-row">
+            <div class="adv-section-label">任务信息：</div>
+            <section class="adv-section" id="advTask">
+              <div class="adv-row"><div class="adv-label"><span class="req" style="color:#f04438">*</span>是否测试消息：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advTest" checked />否</label><label class="adv-radio"><input type="radio" name="advTest" />是</label></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>终端版本：</div><div class="adv-controls"><select class="adv-input mid"><option>请选择</option><option>V7.5.0</option></select><button class="ed-btn ed-btn-primary ed-btn-sm" data-editor-demo="机型分布情况">机型分布情况</button></div></div>
+              <div class="adv-row"><div class="adv-label">任务说明：</div><div class="adv-controls"><textarea class="adv-input adv-textarea" placeholder="请输入"></textarea></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>在线状态：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advOnline" checked />推送时在线</label><label class="adv-radio"><input type="radio" name="advOnline" />推送时间段在线</label></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>推送时间：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advTiming" checked />立即推送</label><label class="adv-radio"><input type="radio" name="advTiming" />定时推送</label></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>推送场景：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advScene" checked />仅在Google Launcher弹出</label><label class="adv-radio"><input type="radio" name="advScene" />全场景弹出</label><label class="adv-radio"><input type="radio" name="advScene" />非播放场景弹出</label></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>推送范围：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advScope" checked />全部</label><label class="adv-radio"><input type="radio" name="advScope" />指定设备</label><label class="adv-radio"><input type="radio" name="advScope" />机型推送</label><label class="adv-radio"><input type="radio" name="advScope" />Model 推送</label><label class="adv-radio"><input type="radio" name="advScope" />客户码推送</label><label class="adv-radio"><input type="radio" name="advScope" />国家/地区</label><label class="adv-radio"><input type="radio" name="advScope" />精准推送</label><label class="adv-radio"><input type="radio" name="advScope" />自定义</label><label class="adv-radio"><input type="radio" name="advScope" />批量高清推送</label></div></div>
+              <div class="adv-row"><div class="adv-label">激活状态：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advActive" checked />全部</label><label class="adv-radio"><input type="radio" name="advActive" />最近激活</label><label class="adv-radio"><input type="radio" name="advActive" />范围激活</label></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>消息类型：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advMsgType" checked />普通消息</label><label class="adv-radio"><input type="radio" name="advMsgType" />白名单消息</label></div></div>
+              <div class="adv-row"><div class="adv-label">关联任务：</div><div class="adv-controls"><select class="adv-input wide"><option>请选择关联任务</option></select><input class="adv-input small" placeholder="环比阈值" /><input class="adv-input small" placeholder="是否命中对比" /></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>优先级：</div><div class="adv-controls"><input class="adv-input mid" id="advPriority" value="99" inputmode="numeric" maxlength="9" /></div></div>
+            </section>
+          </div>
+
+          <div class="adv-section-row">
+            <div class="adv-section-label">消息属性：</div>
+            <section class="adv-section" id="advProperty">
+              <div class="adv-row"><div class="adv-label">进入消息盒子：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advInbox" />全部进入</label><label class="adv-radio"><input type="radio" name="advInbox" />规则进入</label><label class="adv-radio"><input type="radio" name="advInbox" checked />不进入</label></div></div>
+              <div class="adv-row"><div class="adv-label">消息界面：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advInterface" checked />有</label><label class="adv-radio"><input type="radio" name="advInterface" />无</label></div></div>
+              <div class="adv-row"><div class="adv-label">保活天数：</div><div class="adv-controls"><label class="adv-radio"><input type="radio" name="advKeep" />1天</label><label class="adv-radio"><input type="radio" name="advKeep" />2天</label><label class="adv-radio"><input type="radio" name="advKeep" />3天</label><label class="adv-radio"><input type="radio" name="advKeep" />5天</label><label class="adv-radio"><input type="radio" name="advKeep" checked />7天</label></div></div>
+            </section>
+          </div>
+
+          <div class="adv-section-row">
+            <div class="adv-section-label">窗体样式：</div>
+            <section class="adv-section" id="advStyle">
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>样式：</div><div class="adv-controls"><select class="adv-input wide"><option>滚动消息</option></select></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>X/Y坐标：</div><div class="adv-controls"><input class="adv-input small disabled-bg" value="0" readonly /><input class="adv-input small" value="0" /><span>1080P下</span></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>宽/高：</div><div class="adv-controls"><input class="adv-input small disabled-bg" value="1920" readonly /><input class="adv-input small" value="63" /><span>1080P下</span></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>透明度：</div><div class="adv-controls"><input class="adv-input mid" value="0" /><span>%</span></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>悬停循环：</div><div class="adv-controls"><select class="adv-input small"><option>滚动次数</option></select><input class="adv-input mid" value="3" /><span>次</span></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>滚动速度：</div><div class="adv-controls"><input class="adv-input small" value="5" /><span>请填写1-100的整数</span></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>文本字体颜色：</div><div class="adv-controls"><input class="adv-input mid" value="#FFFFFF" /><input type="color" value="#ffffff" style="width:28px;height:28px;padding:0;border:1px solid #dfe4ec;border-radius:5px;background:#fff" aria-label="选择文本颜色" /></div></div>
+              <div class="adv-row"><div class="adv-label"><span style="color:#f04438">*</span>弹窗背景：</div><div class="adv-controls"><select class="adv-input small"><option>默认</option></select></div></div>
+            </section>
+          </div>
+
+          <div class="adv-footer">
+            <button class="ed-btn ed-btn-primary" id="advSubmit">提交</button>
+            <button class="ed-btn" id="advCancel">取消</button>
+            <button class="ed-btn" id="advDraft">暂存</button>
+          </div>
+        </div>
+        <nav class="adv-anchor" aria-label="表单分区导航">
+          <button data-anchor="advTask">任务信息</button>
+          <button data-anchor="advProperty">消息属性</button>
+          <button data-anchor="advStyle">整体样式</button>
+          <button data-editor-demo="消息主体">消息主体</button>
+        </nav>
+      </div>
+    </main>
+  </div>
 </div>
 
 <div class="inline-editor" id="inlineMenu" role="dialog" aria-label="修改优先级">
@@ -1173,6 +1527,78 @@
 
   window.addEventListener("resize", closeInlineMenu);
   window.addEventListener("scroll", closeInlineMenu, true);
+
+  /* ---------- New message editor pages ---------- */
+  function openEditor(id) {
+    closePopovers("");
+    closeInlineMenu();
+    $(id).hidden = false;
+    document.body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+  }
+
+  function closeEditor() {
+    $("simpleEditor").hidden = true;
+    $("advancedEditor").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function validateEditorPriority(input, successMessage) {
+    var parsed = parsePriority(input.value);
+    if (!parsed.ok) {
+      input.classList.add("invalid");
+      input.focus();
+      toast("优先级校验失败：" + parsed.message);
+      return false;
+    }
+    input.classList.remove("invalid");
+    input.value = String(parsed.value);
+    closeEditor();
+    toast(successMessage + "，优先级 " + parsed.value);
+    return true;
+  }
+
+  $("simpleCreateBtn").addEventListener("click", function () { openEditor("simpleEditor"); });
+  $("advancedCreateBtn").addEventListener("click", function () { openEditor("advancedEditor"); });
+
+  $("simpleCancel").addEventListener("click", function () { closeEditor(); toast("已取消新建消息"); });
+  $("simpleSave").addEventListener("click", function () {
+    validateEditorPriority($("simplePriority"), "消息已保存");
+  });
+  $("advCancel").addEventListener("click", function () { closeEditor(); toast("已取消新建消息"); });
+  $("advSubmit").addEventListener("click", function () {
+    validateEditorPriority($("advPriority"), "消息已提交");
+  });
+  $("advDraft").addEventListener("click", function () {
+    validateEditorPriority($("advPriority"), "消息已暂存");
+  });
+
+  ["simplePriority", "advPriority"].forEach(function (id) {
+    $(id).addEventListener("input", function () { $(id).classList.remove("invalid"); });
+  });
+
+  $("expandDetailBtn").addEventListener("click", function () {
+    var detail = $("extraDetail");
+    var open = detail.hidden;
+    detail.hidden = !open;
+    this.setAttribute("aria-expanded", String(open));
+    this.lastChild.textContent = open ? "收起详情" : "展开详情";
+  });
+
+  document.querySelectorAll("[data-anchor]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = $(btn.getAttribute("data-anchor"));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  document.querySelectorAll("[data-editor-demo]").forEach(function (btn) {
+    btn.addEventListener("click", function () { toast(btn.getAttribute("data-editor-demo") + "（原型演示）"); });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!$("simpleEditor").hidden || !$("advancedEditor").hidden) closeEditor();
+  });
 
   renderColumns();
   renderAll();
